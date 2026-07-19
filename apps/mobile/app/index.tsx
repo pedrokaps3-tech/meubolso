@@ -65,6 +65,10 @@ export default function HomeScreen() {
         </Text>
       </View>
 
+      <Pressable style={styles.importLink} onPress={() => router.push('/import-ofx')}>
+        <Text style={styles.importLinkText}>Importar extrato (.ofx)</Text>
+      </Pressable>
+
       <FlatList
         data={transactions}
         keyExtractor={(item) => item.id}
@@ -141,6 +145,15 @@ const styles = StyleSheet.create({
   balanceValue: {
     fontSize: 26,
     fontWeight: '700',
+  },
+  importLink: {
+    marginHorizontal: 20,
+    marginBottom: 16,
+  },
+  importLinkText: {
+    color: '#2563eb',
+    fontWeight: '600',
+    fontSize: 14,
   },
   listContent: {
     paddingHorizontal: 20,

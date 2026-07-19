@@ -1,4 +1,5 @@
 import type { RawTransaction, TransactionType } from './types';
+import { parseOfx } from './ofxParser';
 
 // Interface comum que qualquer fonte de lançamento de transações implementa.
 // Hoje só existe ManualEntry; nas próximas fases, OfxImporter e CsvImporter
@@ -26,5 +27,12 @@ export const ManualEntry: ImportSource<ManualEntryInput> = {
         date: input.date,
       },
     ];
+  },
+};
+
+export const OfxImporter: ImportSource<string> = {
+  sourceName: 'ofx',
+  toRawTransactions(ofxText: string): RawTransaction[] {
+    return parseOfx(ofxText);
   },
 };
