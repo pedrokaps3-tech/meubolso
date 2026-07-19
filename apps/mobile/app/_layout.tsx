@@ -1,6 +1,8 @@
 import { Stack } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
+import { SQLiteProvider } from 'expo-sqlite';
 import { AuthProvider, useAuth } from '../context/AuthContext';
+import { migrateDbIfNeeded } from '../lib/db';
 
 function RootNavigator() {
   const { session, loading } = useAuth();
@@ -22,6 +24,7 @@ function RootNavigator() {
 
       <Stack.Protected guard={!!session}>
         <Stack.Screen name="index" />
+        <Stack.Screen name="transaction-form" options={{ presentation: 'modal' }} />
       </Stack.Protected>
     </Stack>
   );
@@ -29,8 +32,10 @@ function RootNavigator() {
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <RootNavigator />
-    </AuthProvider>
+    <SQLiteProvider databaseName="meubolso.db" onInit={migrateDbIfNeeded}>
+      <AuthProvider>
+        <RootNavigator />
+      </AuthProvider>
+    </SQLiteProvider>
   );
 }
