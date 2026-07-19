@@ -26,6 +26,7 @@ function RootNavigator() {
         <Stack.Screen name="index" />
         <Stack.Screen name="transaction-form" options={{ presentation: 'modal' }} />
         <Stack.Screen name="import-ofx" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="import-csv" options={{ presentation: 'modal' }} />
       </Stack.Protected>
     </Stack>
   );

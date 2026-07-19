@@ -1,5 +1,6 @@
 import type { RawTransaction, TransactionType } from './types';
 import { parseOfx } from './ofxParser';
+import { csvTableToRawTransactions, parseCsvTable, type CsvColumnMapping } from './csvParser';
 
 // Interface comum que qualquer fonte de lançamento de transações implementa.
 // Hoje só existe ManualEntry; nas próximas fases, OfxImporter e CsvImporter
@@ -34,5 +35,18 @@ export const OfxImporter: ImportSource<string> = {
   sourceName: 'ofx',
   toRawTransactions(ofxText: string): RawTransaction[] {
     return parseOfx(ofxText);
+  },
+};
+
+export interface CsvImportInput {
+  csvText: string;
+  mapping: CsvColumnMapping;
+}
+
+export const CsvImporter: ImportSource<CsvImportInput> = {
+  sourceName: 'csv',
+  toRawTransactions(input: CsvImportInput): RawTransaction[] {
+    const table = parseCsvTable(input.csvText);
+    return csvTableToRawTransactions(table, input.mapping);
   },
 };

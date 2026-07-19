@@ -65,9 +65,14 @@ export default function HomeScreen() {
         </Text>
       </View>
 
-      <Pressable style={styles.importLink} onPress={() => router.push('/import-ofx')}>
-        <Text style={styles.importLinkText}>Importar extrato (.ofx)</Text>
-      </Pressable>
+      <View style={styles.importRow}>
+        <Pressable style={styles.importLink} onPress={() => router.push('/import-ofx')}>
+          <Text style={styles.importLinkText}>Importar extrato (.ofx)</Text>
+        </Pressable>
+        <Pressable style={styles.importLink} onPress={() => router.push('/import-csv')}>
+          <Text style={styles.importLinkText}>Importar extrato (.csv)</Text>
+        </Pressable>
+      </View>
 
       <FlatList
         data={transactions}
@@ -146,10 +151,13 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontWeight: '700',
   },
-  importLink: {
+  importRow: {
+    flexDirection: 'row',
     marginHorizontal: 20,
     marginBottom: 16,
+    gap: 16,
   },
+  importLink: {},
   importLinkText: {
     color: '#2563eb',
     fontWeight: '600',
